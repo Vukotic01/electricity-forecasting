@@ -5,10 +5,21 @@ description = "Day-ahead hourly electricity demand forecasting with a tested dat
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
 # Add libraries in the phase that first needs them (docs/ROADMAP.md).
-dependencies = ["pydantic-settings>=2.10,<3"]
+dependencies = [
+    "pydantic-settings>=2.10,<3",
+    "tzdata>=2024.1",  # zoneinfo has no data of its own on Windows
+    "entsoe-py>=0.6,<0.7",
+    "requests>=2.32,<3",
+    "psycopg[binary]>=3.2,<4",
+    "boto3>=1.35,<2",
+    "pyarrow>=17,<19",
+    "tenacity>=9,<10",
+    "holidays>=0.60,<1",
+]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.12"]
+dev = ["pytest>=8", "ruff>=0.12", "moto[s3]>=5.0"]
+dbt = ["dbt-core>=1.8,<2", "dbt-postgres>=1.8,<2"]
 
 [build-system]
 requires = ["hatchling"]
@@ -25,7 +36,7 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B", "DTZ", "S"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101"]
+"tests/*" = ["S101", "S106"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

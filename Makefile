@@ -1,4 +1,4 @@
-.PHONY: setup up down logs lint format test
+.PHONY: setup up down logs lint format test dbt-build
 
 setup:   ## Install dependencies
 	uv sync
@@ -16,3 +16,5 @@ format:
 	uv run ruff format .
 test:
 	uv run pytest
+dbt-build:  ## Run dbt build (needs `make up` and a local .env)
+	uv run --group dbt dotenv run -- dbt build --project-dir dbt --profiles-dir dbt
