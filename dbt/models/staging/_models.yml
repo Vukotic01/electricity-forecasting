@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_load
+    columns:
+      - name: country
+        tests: [not_null]
+      - name: ts_utc
+        tests: [not_null]
+
+  - name: stg_load_forecast
+    columns:
+      - name: country
+        tests: [not_null]
+      - name: ts_utc
+        tests: [not_null]
+
+  - name: stg_weather
+    columns:
+      - name: country
+        tests: [not_null]
+      - name: city
+        tests: [not_null]
+      - name: ts_utc
+        tests: [not_null]

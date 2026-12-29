@@ -1,0 +1,21 @@
+name: forecasting
+version: "1.0.0"
+config-version: 2
+
+profile: forecasting
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  forecasting:
+    staging:
+      +schema: staging # becomes <target_schema>_staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate # becomes <target_schema>_intermediate
+      +materialized: view
+    marts:
+      +materialized: table # lands in the target schema itself

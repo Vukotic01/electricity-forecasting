@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: load_actual
+        columns:
+          - name: country
+            tests: [not_null]
+          - name: ts_utc
+            tests: [not_null]
+      - name: load_forecast
+        columns:
+          - name: country
+            tests: [not_null]
+          - name: ts_utc
+            tests: [not_null]
+      - name: weather
+        columns:
+          - name: country
+            tests: [not_null]
+          - name: city
+            tests: [not_null]
+          - name: ts_utc
+            tests: [not_null]

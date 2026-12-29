@@ -20,6 +20,9 @@ class Settings(BaseSettings):
 
     s3_endpoint_url: str | None = None  # unset on AWS
     s3_bucket: str = "electricity-forecasting"
+    aws_access_key_id: SecretStr = SecretStr("")
+    aws_secret_access_key: SecretStr = SecretStr("")
+    aws_default_region: str = "eu-central-1"
 
 
 @lru_cache

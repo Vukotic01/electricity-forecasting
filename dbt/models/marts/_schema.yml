@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: fct_features
+    description: One row per country, hour. load_mw is null for hours that have not happened yet.
+    columns:
+      - name: country
+        tests: [not_null]
+      - name: ts_utc
+        tests: [not_null]
+      - name: hour
+        tests: [not_null]
+      - name: day_of_week
+        tests: [not_null]
+      - name: is_holiday
+        tests: [not_null]
