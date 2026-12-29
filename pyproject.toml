@@ -1,0 +1,31 @@
+[project]
+name = "electricity-forecasting"
+version = "0.1.0"
+description = "Day-ahead hourly electricity demand forecasting with a tested data pipeline and a full ML lifecycle"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+# Add libraries in the phase that first needs them (docs/ROADMAP.md).
+dependencies = ["pydantic-settings>=2.10,<3"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/forecasting"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "DTZ", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
